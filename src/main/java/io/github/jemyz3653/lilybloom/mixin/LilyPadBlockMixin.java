@@ -75,7 +75,7 @@ public abstract class LilyPadBlockMixin extends VegetationBlock {
         if (level instanceof ServerLevel serverLevel) {
             Item flower = itemStack.getItem();
             BloomingLilyPadBlock.bloom(serverLevel, pos, color, player);
-            level.playSound(null, pos, SoundEvents.LILY_PAD_PLACE, SoundSource.BLOCKS, 1.0F, 1.2F);
+            net.minecraft.world.level.block.Blocks.LILY_PAD.defaultBlockState().getSounds(level).placeSound().ifPresent(sound -> level.playSound(null, pos, sound, SoundSource.BLOCKS, 1.0F, 1.2F));
             itemStack.consume(1, player);
             player.awardStat(Stats.ITEM_USED.get(flower));
         }

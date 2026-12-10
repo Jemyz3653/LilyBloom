@@ -264,7 +264,7 @@ public abstract class BigLilyPadBlock extends LilyPadBlock {
             if (level instanceof ServerLevel) {
                 Item flower = itemStack.getItem();
                 setFlower(level, pos, GiantFlower.of(color), LilyStage.BLOOM);
-                level.playSound(null, anchor(pos, state), SoundEvents.LILY_PAD_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+                net.minecraft.world.level.block.Blocks.LILY_PAD.defaultBlockState().getSounds(level).placeSound().ifPresent(sound -> level.playSound(null, anchor(pos, state), sound, SoundSource.BLOCKS, 1.0F, 1.0F));
                 itemStack.consume(1, player);
                 player.awardStat(Stats.ITEM_USED.get(flower));
             }

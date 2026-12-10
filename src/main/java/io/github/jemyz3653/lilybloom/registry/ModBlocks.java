@@ -19,7 +19,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.FlowerPotBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -47,7 +47,7 @@ public final class ModBlocks {
                             .mapColor(MapColor.PLANT)
                 .lightLevel(io.github.jemyz3653.lilybloom.LilyTraits::light)
                             .instabreak()
-                            .sound(SoundType.LILY_PAD)
+                            .sound(BlockSoundSets.LILY_PAD)
                             .noOcclusion()
                             .pushReaction(PushReaction.POPPED)));
             Block flower = register(color.id("lily_flower"),
@@ -56,7 +56,7 @@ public final class ModBlocks {
                             .mapColor(flowerMapColor(color))
                             .noCollision()
                             .instabreak()
-                            .sound(SoundType.GRASS)
+                            .sound(BlockSoundSets.GRASS)
                             .offsetType(BlockBehaviour.OffsetType.XZ)
                             .pushReaction(PushReaction.POPPED));
             flowers.put(color, flower);
@@ -89,7 +89,7 @@ public final class ModBlocks {
                 .mapColor(MapColor.PLANT)
                 .lightLevel(io.github.jemyz3653.lilybloom.LilyTraits::light)
                 .instabreak()
-                .sound(SoundType.LILY_PAD)
+                .sound(BlockSoundSets.LILY_PAD)
                 .noOcclusion()
                 .pushReaction(PushReaction.POPPED);
     }

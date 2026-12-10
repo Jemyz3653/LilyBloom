@@ -13,11 +13,11 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.PlaceOnWaterBlockItem;
+import net.minecraft.world.item.PlaceOnFluidBlockItem;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
@@ -29,7 +29,7 @@ import org.jspecify.annotations.Nullable;
  * N×N блоков. Лист кладётся так, чтобы блок, на который смотрит игрок, был у ближнего к нему края и лист уходил
  * вперёд; если там не помещается — пробуются остальные положения, в которые этот блок входит.
  */
-public class BigLilyPadItem extends PlaceOnWaterBlockItem {
+public class BigLilyPadItem extends PlaceOnFluidBlockItem {
     public BigLilyPadItem(final Block block, final Properties properties) {
         super(block, properties);
     }
@@ -53,10 +53,10 @@ public class BigLilyPadItem extends PlaceOnWaterBlockItem {
                 level.setBlock(origin.offset(x,0,z),traits.setValue(pad.partX(),x).setValue(pad.partZ(),z),Block.UPDATE_ALL);
             io.github.jemyz3653.lilybloom.LilyTraits.schedule(level,origin.offset(pad.anchor(),0,pad.anchor()),traits);
             BlockState placed = level.getBlockState(clicked);
-            SoundType sound = placed.getSoundType();
+            var sound = placed.getSounds(level);
             Vec3 center = new Vec3(origin.getX() + pad.size() / 2.0, origin.getY(), origin.getZ() + pad.size() / 2.0);
-            level.playSound(null, center.x, center.y, center.z, sound.getPlaceSound(), SoundSource.BLOCKS,
-                    (sound.getVolume() + 1.0F) / 2.0F, sound.getPitch() * (1.0F - 0.075F * pad.size()));
+            sound.placeSound().ifPresent(event -> level.playSound(null, center.x, center.y, center.z, event, SoundSource.BLOCKS,
+                    (sound.volume() + 1.0F) / 2.0F, sound.pitch() * (1.0F - 0.075F * pad.size())));
             level.gameEvent(GameEvent.BLOCK_PLACE, center, GameEvent.Context.of(player, placed));
             if (player instanceof ServerPlayer serverPlayer) {
                 CriteriaTriggers.PLACED_BLOCK.trigger(serverPlayer, clicked, context.getItemInHand());

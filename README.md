@@ -1,3 +1,11 @@
+## Minecraft 26.4 — 2.0.1+26.4
+
+Updates fluid placement, sounds and shears dispensing. Uses 26.4 pathfinding tags and preserves LilyBloom bonemeal behavior with Carpet Extra.
+
+Requires Java 25, Fabric Loader 0.20.1+, and Fabric API 0.169.3+26.4 for Minecraft 26.4.
+
+[Download the 26.4 JAR](releases/lilybloom-2.0.1+26.4.jar?raw=true).
+
 # Lily Bloom 2.0.0 — Living Ponds
 
 Цветущие кувшинки для **Minecraft Java 26.3 / Fabric**. Четыре цвета, три стадии цветения, маленькие листья и крупные кувшинки 2×2, 3×3 и 4×4. Цветы растут в болотах и мангровых болотах, срезаются ножницами и ставятся в горшки.
